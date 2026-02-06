@@ -17,8 +17,9 @@ app = Flask(__name__)
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite :///' + os.path.join (basedir, 'projeto .db ')
-app.config['SECRET_KEY'] = os.getenv(("SECRET_KEY"))
+# Removidos os espaços de 'sqlite:///' e do nome do arquivo
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'projeto.db')
+app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
 
 
 
