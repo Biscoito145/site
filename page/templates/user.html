@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+<h1 class="nome nome-gradiente mb-5">Desenvolvedor</h1>
+    {% for dev in devs %}
+        <div class="container mt-5 d-flex justify-content-center">
+            <div class="card p-3 profile-card">
+                <div class="d-flex align-items-center gap-5">
+                    <div class="profile-image-container">
+                        <img src="{{ url_for('static', filename='foto_perfil/{}'.format(dev.foto_perfil)) }}"
+                     class="profile-img" width="180">
+                    </div>
+
+            <div class="w-100">
+
+                <h4  class="profile-name">{{ dev.username }}</h4>
+                <p class="profile-email mb-3">{{ dev.email }}</p>
+
+               <div class="profile-stats-box rounded d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-column">
+                        <span class="stat-label">Posts Realizados</span>
+                        <span class="stat-value">{{ dev.posts|length }}</span>
+                    </div>
+                    </div>
+
+                </div>
+
+
+                </div>
+
+    </div>
+         </div>
+    {% endfor %}
+
+
+
+    <p class="frase mt-5">Este projeto foi desenvolvido com um duplo propósito: servir como um ponto central para compartilhar minhas ideias e projetos, e atuar como um laboratório prático de desenvolvimento web.</p>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+
+{% block body %}
+<div class="container devlab-wrapper">
+<h1 class="nome nome-gradiente">Matheus de Oliveira Teodoro da Silva</h1>
+<h2 class="frase">A morte é certa, a vida não.</h2>
+    <hr class="dev-divider">
+
+    <div class="posts-container">
+        {% for post in posts %}
+        <a href="{{ url_for('exibir_post', post_id=post.id) }}" style="text-decoration:none">
+              <div class="agressive_font">
+            <article class="post-card">
+            <header class="post-header">
+            <img src="{{ url_for('static', filename='foto_perfil/{}'.format(post.autor.foto_perfil ))}}"  class="profile-img" width="180">
+
+            <div class="post-header-info">
+                <span class="profile-name-dev">{{ post.autor.username }}</span>
+                <span class="post-date-dev">{{ post.data_criacao.strftime('%d/%m/%Y') }}</span>
+            </div>
+            </header>
+
+            <div class="post-body">
+                <h2 class="post-title-dev">{{ post.titulo }}</h2>
+                <p class="post-content-dev">{{ post.corpo }}</p>
+            </div>
+
+        {% if post.file %}
+            <div class="post-attachment">
+                {% if '.pdf' in post.file %}
+                    <embed src="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" width="100%" height="400" type="application/pdf" class="attachment-frame">
+                            <footer class="post-footer-dev">
+                                <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                            </footer>
+                {% elif post.file.endswith(('.jpg', '.png', '.jpeg', '.gif')) %}
+                    <img src="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" class="img-fluid attachment-img">
+                            <footer class="post-footer-dev">
+                                <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                            </footer>
+                {% elif post.file.endswith(('.svg'))  %}
+                    <div class="svg-container-dev">
+                        <object data="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" type="image/svg+xml" class="svg-content">
+                         </object>
+                    </div>
+                    <footer class="post-footer-dev">
+                        <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                    </footer>
+                {% elif post.file.endswith(('.pptx', '.pptm', '.ppsx', '.xlsx', '.exe')) %}
+                    <a href="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" download class="btn-download">
+                        📎 Baixar Arquivo: {{ post.file }}
+                    </a>
+                    <footer class="post-footer-dev">
+                        <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                    </footer>
+                {% elif post.file.endswith(('.mp4', '.avi', '.mov', '.mkv')) %}
+                    <video src="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" type="video/mp4" controls class="img-fluid attachment-video"></video>
+                    <footer class="post-footer-dev">
+                        <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                    </footer>
+                {% else %}
+                {% endif %}
+            </div>
+
+            {% endif %}
+    </article>
+        </div>
+        </a>
+
+    {% endfor %}
+</div>
+</div>
+{% endblock %}
+
+

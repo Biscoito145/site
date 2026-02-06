@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+
+{% block body %}
+<div class="container devlab-wrapper">
+<h1 class="nome nome-gradiente">Post</h1>
+    <hr class="dev-divider">
+
+    <div class="posts-container">
+        <div class="agressive_font">
+            <article class="post-card">
+            <header class="post-header">
+            <img src="{{ url_for('static', filename='foto_perfil/{}'.format(post.autor.foto_perfil ))}}"  class="profile-img" width="180">
+
+ <div class="post-header-info dev-header-flex">
+    <div class="post-meta">
+        <span class="profile-name-dev">{{ post.autor.username }}</span>
+        <span class="post-date-dev">{{ post.data_criacao.strftime('%d/%m/%Y') }}</span>
+    </div>
+
+    {% if post.autor == current_user %}
+    <div class="post-actions-dev">
+        <a href="#formpost" class="action-link" style="text-decoration:none">EDITAR</a>
+        <span class="action-divider">/</span>
+        <a href="#" class="action-link delete-action" data-bs-toggle="modal" data-bs-target="#exampleModal" style="text-decoration:none">DELETAR</a>
+        <!-- Button trigger modal -->
+
+
+    </div>
+    {% endif %}
+</div>
+            </header>
+
+            <div class="post-body">
+                <h2 class="post-title-dev">{{ post.titulo }}</h2>
+                <p class="post-content-dev">{{ post.corpo }}</p>
+            </div>
+
+              {% if post.file %}
+            <div class="post-attachment">
+                {% if '.pdf' in post.file %}
+                    <embed src="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" width="100%" height="400" type="application/pdf" class="attachment-frame">
+                            <footer class="post-footer-dev">
+                                <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                            </footer>
+                {% elif post.file.endswith(('.jpg', '.png', '.jpeg', '.gif')) %}
+                    <img src="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" class="img-fluid attachment-img">
+                            <footer class="post-footer-dev">
+                                <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                            </footer>
+                {% elif post.file.endswith(('.svg'))  %}
+                    <div class="svg-container-dev">
+                        <object data="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" type="image/svg+xml" class="svg-content">
+                         </object>
+                    </div>
+                    <footer class="post-footer-dev">
+                        <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                    </footer>
+                {% elif post.file.endswith(('.pptx', '.pptm', '.ppsx', '.xlsx', '.exe')) %}
+                    <a href="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" download class="btn-download">
+                        📎 Baixar Arquivo: {{ post.file }}
+                    </a>
+                    <footer class="post-footer-dev">
+                        <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                    </footer>
+                {% elif post.file.endswith(('.mp4', '.avi', '.mov', '.mkv')) %}
+                    <video src="{{ url_for('static', filename='postagens/{}'.format(post.file)) }}" type="video/mp4" controls class="img-fluid attachment-video"></video>
+                    <footer class="post-footer-dev">
+                        <span class="attachment-badge-dev">SYSTEM: FILE_ATTACHED</span>
+                    </footer>
+                {% else %}
+                {% endif %}
+            </div>
+
+            {% endif %}
+    </article>
+        </div>
+</div>
+</div>
+{% if current_user == post.autor %}
+
+    <div class="container mt-5">
+        <hr style="border-color: #1e293b;">
+        <div class="row justify-content-center">
+            <div class="col md-6">
+                <form method="POST" action="" class="contato-container mt-2 p-4" enctype="multipart/form-data" id="formpost">
+                    {{ form.csrf_token }}
+                    <legend class="nome nome-gradiente">Editar Post</legend>
+                    <fieldset>
+                        <div class="form-group">
+                            {{ form.titulo.label(class="contato-subtitulo") }}
+
+                            {% if form.titulo.errors %}
+                                {{ form.titulo(class="input-outline is-invalid", placeholder="Título") }}                        <div class="invalid-feedback">
+                                {% for erro in form.titulo.errors %}
+                                    {{ erro }}
+                                {% endfor %}
+                            </div>
+
+                            {% else %}
+                                {{ form.titulo(class="input-outline", placeholder="Título") }}
+
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.texto.label(class="contato-subtitulo")  }}
+
+                           {% if form.texto.errors %}
+                                {{ form.texto(class="input-outline is-invalid", placeholder="Texto") }}
+                            <div class="invalid-feedback">
+                                {% for erro in form.texto.errors %}
+                                    {{ erro }}
+                                {% endfor %}
+                            </div>
+
+                            {% else %}
+                                {{ form.texto(class="input-outline", placeholder="Texto") }}
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group mb-4">
+                            {{ form.file(class="form-check-input", id="upload-foto") }}
+                            {{ form.file.label(class="label-foto-perfil", for="upload-foto") }}
+                            <div id="file-name" style="color: #64748b; font-size: 0.8rem; margin-top: 5px; margin-left: 5px;">
+                                Nenhum arquivo selecionado
+                            </div>
+
+                        </div>
+
+                         <div class="form-group">
+                        {{ form.boolean_cancelar_arquivo(class="form-check-input1") }}
+                        {{ form.boolean_cancelar_arquivo.label(class="contato-subtitulo", style="font-family:Montserrat; margin-left: 10px; cursor: pointer;") }}
+                        </div>
+
+                    </fieldset>
+                    <div class="text-center mt-4">
+                        {{ form.botao_submit_criarpost(class="btn-enviar") }}
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+{% endif %}
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content modal_foda">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Excluir Post</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Deseja realmente excluir o post? (Essa ação não pode ser desfeita).
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary botao_azul" data-bs-dismiss="modal">Cancelar</button>
+          <a href="{{ url_for('excluir_post', post_id=post.id) }}" style="text-decoration:none">
+                      <button type="button" class="btn btn-danger botao_vermelho">Excluir Post</button>
+          </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+
+
+{% block scripts %}
+<script>
+    // Garantimos que o script só rode após o HTML carregar totalmente
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.getElementById('upload-foto');
+        const display = document.getElementById('file-name');
+
+        if (input) {
+            input.addEventListener('change', function() {
+                console.log("Arquivo detectado!"); // Isso ajuda a debugar no F12
+
+                if (this.files && this.files[0]) {
+                    let nomeArquivo = this.files[0].name;
+                    display.innerText = "Selecionado: " + nomeArquivo;
+                    display.style.color = "#2ed573";
+                    display.style.fontWeight = "bold";
+                } else {
+                    display.innerText = "Nenhum arquivo selecionado";
+                    display.style.color = "#64748b";
+                }
+            });
+        } else {
+            console.error("Erro: Não encontrei o elemento com ID 'upload-foto'");
+        }
+    });
+</script>
+{% endblock %}
+

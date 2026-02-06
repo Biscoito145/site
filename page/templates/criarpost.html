@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+    <h1 class="nome nome-gradiente">Criar Post</h1>
+</div>
+
+
+
+<div class="container mt-5">
+    <hr style="border-color: #1e293b;">
+    <div class="row justify-content-center">
+        <div class="col md-6">
+            <form method="POST" action="" class="contato-container mt-2 p-4" enctype="multipart/form-data">
+                {{ form_criarpost.csrf_token }}
+                <legend class="nome nome-gradiente">Dados do Post</legend>
+                <fieldset>
+                    <div class="form-group">
+                        {{ form_criarpost.titulo.label(class="contato-subtitulo") }}
+
+                        {% if form_criarpost.titulo.errors %}
+                            {{ form_criarpost.titulo(class="input-outline is-invalid", placeholder="Título") }}                        <div class="invalid-feedback">
+                            {% for erro in form_criarpost.titulo.errors %}
+                                {{ erro }}
+                            {% endfor %}
+                        </div>
+
+                        {% else %}
+                            {{ form_criarpost.titulo(class="input-outline", placeholder="Título") }}
+
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_criarpost.texto.label(class="contato-subtitulo")  }}
+                        
+                       {% if form_criarpost.texto.errors %}
+                            {{ form_criarpost.texto(class="input-outline is-invalid", placeholder="Texto") }}
+                        <div class="invalid-feedback">
+                            {% for erro in form_criarpost.texto.errors %}
+                                {{ erro }}
+                            {% endfor %}
+                        </div>
+
+                        {% else %}
+                            {{ form_criarpost.texto(class="input-outline", placeholder="Texto") }}
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group mb-4">
+                        {{ form_criarpost.file(class="form-check-input", id="upload-foto") }}
+                        {{ form_criarpost.file.label(class="label-foto-perfil", for="upload-foto") }}
+                        <div id="file-name" style="color: #64748b; font-size: 0.8rem; margin-top: 5px; margin-left: 5px;">
+                            Nenhum arquivo selecionado
+                        </div>
+
+                    </div>
+
+                </fieldset>
+                <div class="text-center mt-4">
+                    {{ form_criarpost.botao_submit_criarpost(class="btn-enviar") }}
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+
+
+{% block scripts %}
+<script>
+    // Garantimos que o script só rode após o HTML carregar totalmente
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.getElementById('upload-foto');
+        const display = document.getElementById('file-name');
+
+        if (input) {
+            input.addEventListener('change', function() {
+                console.log("Arquivo detectado!"); // Isso ajuda a debugar no F12
+
+                if (this.files && this.files[0]) {
+                    let nomeArquivo = this.files[0].name;
+                    display.innerText = "Selecionado: " + nomeArquivo;
+                    display.style.color = "#2ed573";
+                    display.style.fontWeight = "bold";
+                } else {
+                    display.innerText = "Nenhum arquivo selecionado";
+                    display.style.color = "#64748b";
+                }
+            });
+        } else {
+            console.error("Erro: Não encontrei o elemento com ID 'upload-foto'");
+        }
+    });
+</script>
+{% endblock %}

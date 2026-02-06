@@ -1,0 +1,809 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;500;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@400;700;900&display=swap');
+
+.nome {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -1px; /* Letras mais juntas dão um ar mais "premium" */
+    margin-bottom: 8px;
+    text-transform: uppercase; /* Opcional: para um look mais sério */
+    text-align: center;
+}
+
+.frase {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #94a3b8; /* Um cinza azulado para criar hierarquia visual */
+    letter-spacing: 1px;
+    font-style: italic;
+    border-left: 3px solid #3b82f6; /* Um detalhe de cor na lateral */
+    padding-left: 15px;
+}
+
+.nome-gradiente {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, #64748b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Container do Formulário */
+.contato-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #0a1120; /* Fundo seguindo seu print */
+    border-radius: 8px;
+}
+
+/* Título e Subtítulo */
+.contato-titulo {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.contato-subtitulo {
+    color: #94a3b8;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+/* Estilização dos Campos (Input e Textarea) */
+.input-outline {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background: transparent; /* Remove o fundo branco padrão */
+    border: 1px solid #1e293b; /* Borda sutil */
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease; /* Animação suave na borda */
+}
+
+/* Efeito ao clicar no campo (Focus) */
+.input-outline:focus {
+    border-color: #3b82f6; /* Cor de destaque (Azul) */
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.3); /* Brilho neon suave */
+}
+
+/* Ajuste específico para a área de mensagem */
+textarea.input-outline {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Botão de Enviar */
+.btn-enviar {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase; /* Deixa o botão mais imponente */
+    letter-spacing: 1.5px;      /* Espaçamento moderno */
+    font-weight: 600;
+    font-size: 0.85rem;        /* Fonte levemente menor com espaçamento maior fica elegante */
+
+    /* Mantendo suas cores */
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px); /* Pequeno salto ao passar o mouse */
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+svg:hover path, svg:hover rect {
+  stroke: #ffffff; /* Muda para branco ao passar o mouse */
+  transition: 0.3s;
+}
+
+/* Cor do texto de exemplo (Placeholder) */
+.input-outline::placeholder {
+    color: #475569;
+}
+
+
+.alert-danger {
+    background-color: #1a1d21; /* Cor próxima ao seu fundo dark */
+    color: #f8d7da;
+    border: 1px solid #444; /* Borda neutra */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /* Sombra para dar profundidade */
+    border-radius: 4px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.alert-success {
+    background-color: #1a1d21; /* Cor próxima ao seu fundo dark */
+    color: #f8d7da;
+    border: 1px solid #444; /* Borda neutra */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /* Sombra para dar profundidade */
+    border-radius: 4px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.alert-login {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: rgba(220, 53, 69, 0.1); /* Fundo vermelho bem sutil */
+    color: #ff6b6b; /* Vermelho pastel para não agredir os olhos */
+    border: 1px solid rgba(220, 53, 69, 0.2);
+    border-left: 4px solid #dc3545; /* Detalhe lateral para destaque */
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin: 20px auto;
+    max-width: 500px; /* Mantém o alerta centralizado e não muito largo */
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.alert-custom {
+    font-family: inherit;
+    /* Estilo idêntico ao .nome-gradiente, mas com tamanho ajustado */
+    text-transform: uppercase !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px !important; /* Mantém o ar "premium" das letras juntas */
+    word-spacing: 5px !important; /* Isso vai separar Logout de Realizado */
+    font-size: 0.9rem !important;    /* Tamanho menor para não poluir o alerta */
+    padding: 14px 22px;
+    border-radius: 8px;
+    margin: 20px auto;
+    max-width: 550px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra para dar profundidade */
+
+
+}
+
+/* --- ESTILO BOM (Sucesso com contorno verde) --- */
+.alert-bom {
+    background-color: rgba(46, 213, 115, 0.08); /* Verde bem sutil no fundo */
+    color: #2ed573; /* Verde vivo para o texto */
+    border: 1px solid rgba(46, 213, 115, 0.4); /* Contorno verde nítido */
+    border-left: 6px solid #2ed573; /* Barra lateral sólida */
+
+    /* Efeito de brilho (glow) externo suave */
+    box-shadow: 0 0 15px rgba(46, 213, 115, 0.1), 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* --- ESTILO RUIM (Erro com contorno vermelho) --- */
+.alert-ruim {
+    background-color: rgba(255, 71, 87, 0.08);
+    color: #ff4757;
+    border: 1px solid rgba(255, 71, 87, 0.4); /* Contorno vermelho nítido */
+    border-left: 6px solid #ff4757;
+
+    /* Efeito de brilho (glow) externo suave */
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.1), 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+/* Container principal do card com tamanho ampliado */
+.profile-card {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(15px);
+    color: #ffffff !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+
+    /* Aumentando o tamanho e o respiro interno */
+    width: 100%;
+    max-width: 650px;
+    padding: 40px !important;
+}
+
+/* Ajuste da imagem de perfil */
+.profile-img {
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.02);
+}
+
+/* Tipografia herdando o estilo 'premium' que você já usa */
+.profile-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    color: #94a3b8 !important;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Caixa de estatísticas */
+.profile-stats-box {
+    background-color: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 15px 25px !important;
+    margin-top: 25px !important;
+}
+
+.stat-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #64748b;
+}
+
+.stat-value {
+    color: #2ed573 !important; /* Verde neon que você aprovou */
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/* Botão de edição */
+.btn-edit-profile {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 12px !important;
+    transition: all 0.3s ease;
+}
+
+.btn-edit-profile:hover {
+    background-color: #ffffff !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
+
+/* Esconde o input original feio */
+.form-check-input {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+
+/* Estiliza o Label para parecer um botão de upload moderno */
+.label-foto-perfil {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px dashed #64748b; /* Borda tracejada dá ideia de 'dropzone' */
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.label-foto-perfil:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* Ícone de upload (opcional se você quiser adicionar no texto do label) */
+.label-foto-perfil i {
+    margin-right: 8px;
+    color: #64748b;
+}
+
+/* Estilização da Checkbox base */
+.form-check-input {
+    appearance: none; /* Remove o visual padrão do Windows/Chrome */
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #34495e; /* Cor da borda combinando com o tema escuro */
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+.form-check-input:hover {
+    border-color: #5d6d7e;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estilo quando estiver marcado (Checked) */
+.form-check-input:checked {
+    background-color: #3498db; /* Cor de destaque (ajuste se seu site usar outra) */
+    border-color: #3498db;
+}
+
+/* O ícone de "check" (V) usando pseudo-elemento */
+.form-check-input:checked::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Estilo do Rótulo (Label) */
+.contato-subtitulo {
+    color: #bdc3c7; /* Cinza claro para combinar com a imagem */
+    font-size: 14px;
+    user-select: none; /* Impede que o texto seja selecionado ao clicar rápido */
+}
+
+/* Estilização específica para o quadrado aparecer */
+.form-check-input1 {
+    appearance: none;          /* Remove o estilo padrão invisível */
+    -webkit-appearance: none;
+
+    width: 18px;               /* Tamanho do quadradinho */
+    height: 18px;
+
+    border: 1px solid #ffffff; /* Borda branca para aparecer no fundo escuro */
+    border-radius: 2px;        /* Leve arredondamento para combinar com o input de e-mail */
+    background-color: rgba(255, 255, 255, 0.05); /* Fundo quase transparente */
+
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    outline: none;
+}
+
+/* Quando o usuário marcar o checkbox */
+.form-check-input1:checked {
+    background-color: #ffffff; /* Fica branco quando marcado */
+}
+
+/* Opcional: Adiciona um "V" preto quando marcado para dar contraste */
+.form-check-input1:checked::after {
+    content: '✓';
+    position: absolute;
+    color: #0b111e;            /* Cor escura do seu fundo para o check */
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+}
+
+/* Container principal */
+.posts-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* O Card do Post */
+.post-card {
+    background-color: #0b111e; /* Cor idêntica ao seu background do print */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.post-card:hover {
+    border-color: #3498db; /* Azul de destaque do seu logo */
+    transform: translateY(-2px);
+}
+
+/* Cabeçalho: Foto e Info */
+.post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.author-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #3498db;
+    margin-right: 12px;
+}
+
+.post-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.author-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.post-date {
+    color: #7f8c8d;
+    font-size: 12px;
+}
+
+/* Conteúdo do Post */
+.post-title {
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+.post-content {
+    color: #bdc3c7;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Footer e Badges */
+.post-footer {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.attachment-badge {
+    background-color: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* Configurações Gerais do Container */
+.devlab-wrapper {
+    padding-top: 40px;
+    color: #e0e0e0;
+}
+
+.dev-divider {
+    border-color: rgba(0, 242, 255, 0.2);
+    margin: 30px 0;
+}
+
+/* O Card Estilo Glassmorphism */
+.post-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 40px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 242, 255, 0.1);
+    border-color: rgba(0, 242, 255, 0.4);
+}
+
+/* Header do Post */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-img-dev {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    border: 2px solid #00f2ff;
+    object-fit: cover;
+}
+
+.profile-name-dev {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: bold;
+    color: #00f2ff;
+    display: block;
+}
+
+.post-date-dev {
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* Conteúdo do Post */
+.post-title-dev {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.post-content-dev {
+    line-height: 1.7;
+    color: #cccccc;
+    white-space: pre-wrap; /* Mantém as quebras de linha do texto original */
+}
+
+/* Anexos */
+.post-attachment {
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.attachment-img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    background: #000;
+}
+
+.btn-download {
+    display: inline-block;
+    padding: 12px 20px;
+    background: rgba(0, 242, 255, 0.1);
+    color: #00f2ff;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid #00f2ff;
+    font-family: 'JetBrains Mono', monospace;
+    transition: 0.3s;
+}
+
+.btn-download:hover {
+    background: #00f2ff;
+    color: #000;
+}
+
+/* Footer */
+.post-footer-dev {
+    margin-top: 20px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.attachment-badge-dev {
+    color: #00f2ff;
+    background: rgba(0, 242, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.nova_fonte {
+    /* Outfit é uma fonte geométrica moderna, muito elegante */
+    font-family: 'Outfit', 'Inter', sans-serif;
+
+    /* Ajustes para tornar a leitura mais fluida e sofisticada */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em; /* Um toque de design moderno: letras levemente mais juntas */
+    line-height: 1.6;
+    color: #f0f0f0;
+}
+
+/* Aplicando fontes específicas para títulos e códigos dentro da sua div */
+.nova_fonte h1, .nova_fonte h2, .nova_fonte .post-title-dev {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.nova_fonte .profile-name-dev,
+.nova_fonte .post-date-dev,
+.nova_fonte .attachment-badge-dev {
+    /* Fonte estilo código para metadados, fica muito "hacker" */
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+}
+
+.agressive_font {
+    /* Fonte base futurista */
+    font-family: 'Michroma', sans-serif;
+    text-transform: uppercase; /* Dá o tom agressivo de interface */
+    letter-spacing: 1.5px;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+/* Títulos com impacto máximo */
+.agressive_font h1,
+.agressive_font h2,
+.agressive_font .post-title-dev {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    text-shadow: 2px 2px 0px rgba(0, 242, 255, 0.3);
+    letter-spacing: 3px;
+    background: linear-gradient(180deg, #fff 0%, #777 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Detalhes e Conteúdo do Post */
+.agressive_font .post-content-dev {
+    font-family: 'Michroma', sans-serif;
+    font-size: 0.85rem;
+    text-transform: none; /* Mantém o corpo do texto legível */
+    border-left: 3px solid #00f2ff;
+    padding-left: 15px;
+}
+
+/* Metadados (Data e Nome) */
+.agressive_font .profile-name-dev,
+.agressive_font .post-date-dev {
+    font-family: 'Orbitron', sans-serif;
+    color: #00f2ff;
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+.svg-container-dev {
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed rgba(0, 242, 255, 0.3);
+}
+
+.svg-content {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 5px rgba(0, 242, 255, 0.5)); /* Dá um leve brilho neon ao SVG */
+}
+
+.navbar {
+    z-index: 1030 !important;
+}
+
+.sticky-top {
+        z-index: 1030 !important;
+
+}
+
+.nav1 {
+    position: fixed;
+    top: 0;
+    z-index: 1030 !important;}
+
+
+/* Aplicar diretamente no elemento .modal-content */
+.modal_foda {
+    background: rgba(10, 11, 16, 0.9) !important; /* Fundo escuro translúcido */
+    backdrop-filter: blur(15px) !important; /* Efeito de vidro fosco */
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid #00f2ff !important; /* Borda Neon */
+    border-radius: 15px !important;
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2), inset 0 0 15px rgba(0, 242, 255, 0.1) !important;
+    color: #ffffff !important;
+    font-family: 'Michroma', sans-serif; /* Fonte base do projeto */
+}
+
+/* Ajustes internos para combinar com o estilo agressivo */
+.modal_foda .modal-header {
+    border-bottom: 1px solid rgba(0, 242, 255, 0.3) !important;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.modal_foda .modal-title {
+    color: #00f2ff;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.modal_foda .modal-footer {
+    border-top: 1px solid rgba(0, 242, 255, 0.3) !important;
+}
+
+/* Customizando o botão de fechar (X) */
+.modal_foda .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%); /* Torna o X branco */
+    opacity: 0.8;
+}
+
+.botao_vermelho {
+    /* Reseta o link e define a base */
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-transform: uppercase;
+
+    /* Estilo Visual */
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    /* Cores e Bordas */
+    color: #ff4444; /* Vermelho vibrante */
+    background: rgba(255, 68, 68, 0.05);
+    border: 1px solid #ff4444;
+    border-radius: 4px;
+    padding: 10px 20px;
+
+    /* Transições e Efeitos */
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 5px rgba(255, 68, 68, 0.1);
+}
+
+.botao_vermelho:hover {
+    color: #fff;
+    background: #ff4444;
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.6),
+                0 0 30px rgba(255, 68, 68, 0.3);
+    transform: scale(1.02);
+    text-decoration: none !important;
+}
+
+
+
+.botao_azul {
+    /* Reseta o link e define a base */
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-transform: uppercase;
+
+    /* Estilo Visual */
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    /* Cores e Bordas */
+    color: #38bdf8; /* Vermelho vibrante */
+    background: rgba(255, 68, 68, 0.05);
+    border: 1px solid #ff4444;
+    border-radius: 4px;
+    padding: 10px 20px;
+
+    /* Transições e Efeitos */
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 5px rgba(255, 68, 68, 0.1);
+}
+
+.botao_azul:hover {
+    color: #38bdf8;
+    background: #ff4444;
+    box-shadow: 0 0 15px #38bdf8, 0 0 30px rgba(56, 189, 248, 0.4); /* O brilho neon */
+    transform: scale(1.02);
+    text-decoration: none !important;
+}

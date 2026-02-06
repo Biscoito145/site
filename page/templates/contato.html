@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+    <h1 class="nome nome-gradiente"> Para dúvidas, sugestões e comentários, preencha o formulário abaixo </h1>
+</div>
+
+<div class="container mt-5">
+    <hr style="border-color: #1e293b;">
+    <div class="row justify-content-center">
+        <div class="col md-6">
+            <form method="POST" action="" class="contato-container mt-2 p-4">
+                {{ form_contato.csrf_token }}
+                <legend class="nome nome-gradiente">Entre em contato</legend>
+                <fieldset>
+                    <div class="form-group">
+                        {{ form_contato.nome.label(class="contato-subtitulo") }}
+
+                        {% if form_contato.nome.errors %}
+                            {{ form_contato.nome(class="input-outline is-invalid", placeholder="Nome") }}                        <div class="invalid-feedback">
+                            {% for erro in form_contato.nome.errors %}
+                                {{ erro }}
+                            {% endfor %}
+                        </div>
+
+                        {% else %}
+                            {{ form_contato.nome(class="input-outline", placeholder="Nome") }}
+
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_contato.email.label(class="contato-subtitulo")  }}
+
+                       {% if form_contato.email.errors %}
+                            {{ form_contato.email(class="input-outline is-invalid", placeholder="Seu@email.com") }}
+                        <div class="invalid-feedback">
+                            {% for erro in form_contato.email.errors %}
+                                {{ erro }}
+                            {% endfor %}
+                        </div>
+
+                        {% else %}
+                            {{ form_contato.email(class="input-outline", placeholder="Seu@email.com") }}
+                        {% endif %}
+                    </div>
+                    
+                     <div class="form-group">
+                        {{ form_contato.mensagem.label(class="contato-subtitulo")  }}
+
+                       {% if form_contato.mensagem.errors %}
+                            {{ form_contato.mensagem(class="input-outline is-invalid", placeholder="Sua mensagem") }}
+                        <div class="invalid-feedback">
+                            {% for erro in form_contato.mensagem.errors %}
+                                {{ erro }}
+                            {% endfor %}
+                        </div>
+
+                        {% else %}
+                            {{ form_contato.mensagem(class="input-outline", placeholder="Sua mensagem") }}
+                        {% endif %}
+                    </div>
+
+
+                </fieldset>
+                <div class="text-center mt-4">
+                    {{ form_contato.botao_submit_contato(class="btn-enviar") }}
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
